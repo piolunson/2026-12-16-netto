@@ -1,0 +1,341 @@
+:root {
+  color-scheme: light;
+  --bg: #f3efe8;
+  --surface: #fffdfb;
+  --ink: #1c1612;
+  --muted: #6f655c;
+  --line: #e4dcd2;
+  --accent: #9c4221;
+  --accent-soft: #f6e6dc;
+  --on-accent: #fff;
+  --danger: #9f1239;
+  --shadow: 0 1px 0 rgba(28, 22, 18, 0.04);
+  --radius: 16px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --bg: #141210;
+    --surface: #221e1b;
+    --ink: #f6f1ea;
+    --muted: #b7aea4;
+    --line: #3a322c;
+    --accent: #e39a74;
+    --accent-soft: #3a2a22;
+    --on-accent: #1c1612;
+    --danger: #fda4af;
+    --shadow: none;
+  }
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+main {
+  width: min(42rem, calc(100% - 2rem));
+  margin: 0 auto;
+  padding: 1.5rem 0 3rem;
+}
+
+.skip {
+  position: absolute;
+  left: 0.75rem;
+  top: 0.75rem;
+  transform: translateY(-150%);
+  background: var(--accent);
+  color: var(--on-accent);
+  padding: 0.5rem 0.8rem;
+  border-radius: 999px;
+  z-index: 2;
+}
+
+.skip:focus { transform: none; }
+
+h1, h2, h3, p { margin: 0; }
+
+h1 {
+  font-size: clamp(2.4rem, 8vw, 3.4rem);
+  letter-spacing: -0.04em;
+  line-height: 1;
+  font-weight: 650;
+}
+
+h2 { font-size: 1.15rem; letter-spacing: -0.02em; }
+
+h3 { font-size: 0.95rem; }
+
+.eyebrow {
+  color: var(--accent);
+  font-size: 0.78rem;
+  font-weight: 650;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 0.6rem;
+}
+
+.lede {
+  margin-top: 0.8rem;
+  color: var(--muted);
+  max-width: 38rem;
+}
+
+.hero { margin-bottom: 1.5rem; }
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 1.1rem 1rem 1.15rem;
+  margin-bottom: 1rem;
+}
+
+.card-head { margin-bottom: 0.9rem; }
+
+.hint, footer, .status {
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.card-head .hint { margin-top: 0.25rem; }
+
+fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0.85rem 0 0;
+}
+
+legend {
+  font-size: 0.82rem;
+  font-weight: 650;
+  margin-bottom: 0.4rem;
+}
+
+.field { display: flex; flex-direction: column; gap: 0.35rem; }
+
+label, .line-label {
+  font-size: 0.82rem;
+  font-weight: 650;
+}
+
+input, select, button {
+  font: inherit;
+  color: inherit;
+}
+
+input, select {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.55rem 0.7rem;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  font-variant-numeric: tabular-nums;
+}
+
+input:focus, select:focus, button:focus-visible, .seg label:focus-within, .rates label:focus-within {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.seg, .rates {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.seg label, .rates label {
+  min-height: 2.75rem;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.4rem 0.85rem;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.seg input, .rates input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+}
+
+.seg label:has(input:checked),
+.rates label:has(input:checked) {
+  background: var(--accent);
+  color: var(--on-accent);
+  border-color: var(--accent);
+}
+
+.result {
+  display: grid;
+  gap: 0.6rem;
+  margin: 1rem 0 0;
+}
+
+.result div {
+  background: var(--accent-soft);
+  border-radius: 12px;
+  padding: 0.7rem 0.8rem;
+}
+
+.result dt {
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.result dd {
+  margin: 0.15rem 0 0;
+  font-size: 1.35rem;
+  font-weight: 650;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+.error {
+  min-height: 1.2em;
+  color: var(--danger);
+  font-size: 0.85rem;
+}
+
+.lines { display: flex; flex-direction: column; gap: 0.7rem; }
+
+.line {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 0.75rem;
+  display: grid;
+  gap: 0.6rem;
+}
+
+.grid-2, .pair {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.line-foot {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.6rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.line-math {
+  font-variant-numeric: tabular-nums;
+  font-size: 0.86rem;
+  color: var(--muted);
+}
+
+.row-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+  margin-top: 0.9rem;
+}
+
+button {
+  min-height: 2.75rem;
+  padding: 0.5rem 0.95rem;
+  border-radius: 999px;
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+  cursor: pointer;
+  font-weight: 650;
+}
+
+button.ghost, button.tiny {
+  background: transparent;
+  color: var(--ink);
+  border-color: var(--line);
+}
+
+button.tiny {
+  min-height: 2.4rem;
+  font-weight: 600;
+}
+
+button:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.sub { margin: 1.1rem 0 0.5rem; }
+
+.table-wrap { overflow-x: auto; }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  font-size: 0.92rem;
+}
+
+th, td {
+  text-align: right;
+  padding: 0.45rem 0.35rem;
+  border-bottom: 1px solid var(--line);
+  white-space: nowrap;
+}
+
+th:first-child, td:first-child { text-align: left; }
+
+tfoot th, tfoot td { font-weight: 700; border-bottom: 0; }
+
+.empty {
+  margin: 0;
+  color: var(--muted);
+  padding: 0.4rem 0 0.2rem;
+}
+
+.infer {
+  margin-top: 0.85rem;
+  font-size: 1.05rem;
+  font-weight: 650;
+}
+
+footer { margin-top: 0.4rem; }
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+
+@media (min-width: 40rem) {
+  .result { grid-template-columns: repeat(3, 1fr); }
+  .grid-2, .pair { grid-template-columns: 1fr 1fr; }
+  .card { padding: 1.25rem 1.3rem 1.3rem; }
+}
+
+@media (max-width: 22rem) {
+  main { width: min(42rem, calc(100% - 1.2rem)); }
+  .result dd { font-size: 1.15rem; }
+}
+
+@media print {
+  body { background: #fff; color: #000; }
+  .skip, .row-actions, button { display: none !important; }
+  .card { box-shadow: none; break-inside: avoid; }
+}

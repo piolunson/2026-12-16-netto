@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Netto — przelicznik VAT</title>
+  <meta name="description" content="Przelicznik VAT: netto, brutto i podatek. Szkic pozycji zostaje w przeglądarce.">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3efe8">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#141210">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%239c4221'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-size='14' font-family='sans-serif' fill='white'%3E%25%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#przelicznik">Przejdź do przelicznika</a>
+  <main>
+    <header class="hero">
+      <p class="eyebrow">Kalkulator · działa offline</p>
+      <h1>Netto</h1>
+      <p class="lede">Przelicz jedną kwotę albo zbierz szkic pozycji. Netto, VAT i brutto, zaokrąglone do grosza. Nic nie wychodzi z przeglądarki.</p>
+    </header>
+
+    <section id="przelicznik" class="card" aria-labelledby="quick-title">
+      <div class="card-head">
+        <h2 id="quick-title">Jedna kwota</h2>
+      </div>
+      <div class="field">
+        <label for="quick-amount">Kwota</label>
+        <input id="quick-amount" inputmode="decimal" autocomplete="off" placeholder="np. 123,00" spellcheck="false">
+        <p id="quick-error" class="error" role="alert"></p>
+      </div>
+      <fieldset class="modes">
+        <legend>Ta kwota jest</legend>
+        <div class="seg" role="radiogroup" aria-label="Rodzaj kwoty">
+          <label><input type="radio" name="mode" value="net" checked> netto</label>
+          <label><input type="radio" name="mode" value="gross"> brutto</label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Stawka VAT</legend>
+        <div class="rates" id="quick-rates" role="radiogroup" aria-label="Stawka VAT"></div>
+      </fieldset>
+      <dl class="result" id="quick-result" aria-live="polite">
+        <div>
+          <dt>Netto</dt>
+          <dd id="q-net">—</dd>
+        </div>
+        <div>
+          <dt>VAT</dt>
+          <dd id="q-vat">—</dd>
+        </div>
+        <div>
+          <dt>Brutto</dt>
+          <dd id="q-gross">—</dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="card" aria-labelledby="lines-title">
+      <div class="card-head">
+        <h2 id="lines-title">Szkic pozycji</h2>
+        <p class="hint">Ceny są w wybranym wyżej trybie: netto albo brutto.</p>
+      </div>
+      <div id="lines" class="lines"></div>
+      <div class="row-actions">
+        <button type="button" id="add-line">Dodaj pozycję</button>
+        <button type="button" class="ghost" id="example">Wstaw przykład</button>
+      </div>
+      <h3 class="sub">Podsumowanie stawek</h3>
+      <div class="table-wrap">
+        <table id="summary">
+          <caption class="sr-only">Suma netto, VAT i brutto według stawek</caption>
+          <thead>
+            <tr>
+              <th scope="col">Stawka</th>
+              <th scope="col">Netto</th>
+              <th scope="col">VAT</th>
+              <th scope="col">Brutto</th>
+            </tr>
+          </thead>
+          <tbody id="summary-body"></tbody>
+          <tfoot>
+            <tr>
+              <th scope="row">Razem</th>
+              <td id="t-net">0,00 zł</td>
+              <td id="t-vat">0,00 zł</td>
+              <td id="t-gross">0,00 zł</td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+      <p id="lines-note" class="hint" role="status"></p>
+      <div class="row-actions">
+        <button type="button" id="copy">Kopiuj zestawienie</button>
+        <button type="button" class="ghost" id="clear">Wyczyść szkic</button>
+        <span id="copy-status" class="status" role="status"></span>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="infer-title">
+      <div class="card-head">
+        <h2 id="infer-title">Jaka to stawka?</h2>
+        <p class="hint">Gdy znasz netto i brutto, a nie pamiętasz procentu.</p>
+      </div>
+      <div class="pair">
+        <div class="field">
+          <label for="infer-net">Netto</label>
+          <input id="infer-net" inputmode="decimal" autocomplete="off" placeholder="100,00" spellcheck="false">
+        </div>
+        <div class="field">
+          <label for="infer-gross">Brutto</label>
+          <input id="infer-gross" inputmode="decimal" autocomplete="off" placeholder="123,00" spellcheck="false">
+        </div>
+      </div>
+      <p id="infer-out" class="infer" aria-live="polite">Wpisz obie kwoty.</p>
+    </section>
+
+    <footer>
+      <p>Zaokrąglenie do 1 grosza, połowa w górę. Stawki 23%, 8%, 5%, 0% i zwolnienie (zw.) to typowe stawki w Polsce — wybór stawki należy do Ciebie. To kalkulator, nie porada podatkowa.</p>
+    </footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
